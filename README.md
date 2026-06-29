@@ -1,6 +1,6 @@
-# Supply Chain Analytics - Beginner's Guide
+# Supply Chain Analytics 
 
-## 🎯 What Is This Project?
+##  What Is This Project?
 
 This is a **complete supply chain analytics system** for Databricks. It takes raw data about sales, suppliers, and orders, then:
 - Predicts which items you'll need to reorder
@@ -8,7 +8,7 @@ This is a **complete supply chain analytics system** for Databricks. It takes ra
 - Forecasts demand using machine learning
 - Creates reports and dashboards
 
-## 📦 What's Inside?
+##  What's Inside?
 
 ```
 Supply_chain_DAB/
@@ -41,7 +41,7 @@ Supply_chain_DAB/
     └── README.md              # How to create the dashboard
 ```
 
-## 🚀 Quick Start (3 Steps)
+##  Quick Start 
 
 ### Step 1: Deploy Everything to Databricks
 
@@ -99,7 +99,7 @@ Follow the guide in `dashboards/README.md` to:
 
 **Detailed instructions are in:** `dashboards/README.md`
 
-## 📊 What Data Gets Created?
+##  What Data Gets Created?
 
 After running the job, you'll have these tables:
 
@@ -120,7 +120,7 @@ After running the job, you'll have these tables:
 - `supply_chain.gold.logistics_predictions` - Delivery predictions
 - `supply_chain.gold.executive_summary` - Key metrics
 
-## 🎓 How It Works (Simple Explanation)
+##  How It Works (Simple Explanation)
 
 ### The Data Flow
 
@@ -152,88 +152,3 @@ DASHBOARD
 7. **6_gold_logistics.py** - Predicts delivery delays
 8. **7_executive_summary.py** - Summarizes everything into KPIs
 
-## ⚙️ Configuration (Optional)
-
-You can change settings in `databricks.yml`:
-
-- **catalog** - Database name (default: `supply_chain`)
-- **user_email** - Your email for notifications
-- **workspace.host** - Your Databricks workspace URL
-
-## 🔄 Running Regularly (Automation)
-
-To run this daily automatically:
-
-1. Open `resources/jobs.yml`
-2. Uncomment the schedule section:
-
-```yaml
-schedule:
-  quartz_cron_expression: "0 0 2 * * ?"  # Runs at 2 AM daily
-  timezone_id: "America/Los_Angeles"
-```
-
-3. Deploy again:
-```bash
-databricks bundle deploy --target prod
-```
-
-Now it runs automatically every day!
-
-## 🆘 Troubleshooting
-
-### Problem: "databricks: command not found"
-**Solution:** Install Databricks CLI:
-```bash
-pip install databricks-cli
-databricks configure
-```
-
-### Problem: "Table not found" errors
-**Solution:** Run the job first - it creates all tables:
-```bash
-databricks bundle run supply_chain_daily_etl --target dev
-```
-
-### Problem: "Permission denied" errors
-**Solution:** Ask your admin to give you permissions on the `supply_chain` catalog.
-
-### Problem: Dashboard queries fail
-**Solution:** Create the 4 views first (see Step 2 above).
-
-### Problem: Views return no data
-**Solution:** Your job hasn't created data yet. Run it once first.
-
-## 📚 More Information
-
-- **Queries:** See `queries/README.md` for all 15 SQL queries
-- **Views:** See `views/README.md` for database view setup
-- **Dashboard:** See `dashboards/README.md` for dashboard creation
-
-## 🎯 What You Get
-
-After setup, you'll have:
-
-✅ **Automated daily pipeline** processing supply chain data  
-✅ **ML predictions** for demand and supplier risk  
-✅ **Dashboard** with 15 visualizations  
-✅ **Reorder alerts** for inventory management  
-✅ **Supplier risk scores** to avoid bad suppliers  
-
-## 💡 Tips for Beginners
-
-1. **Start with dev environment** - Test everything before going to production
-2. **Run manually first** - Don't enable automation until you've tested
-3. **Check the dashboards folder** - Clear step-by-step guide for creating visualizations
-4. **Read the views README** - Simplest explanations of what each view does
-
-## 📞 Need Help?
-
-If something doesn't work:
-1. Check the troubleshooting section above
-2. Look at the README files in each subfolder
-3. Contact your data engineering team
-
----
-
-**This project is ready to use!** Just follow the 3 steps in Quick Start and you're done. 🚀
