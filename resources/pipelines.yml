@@ -1,0 +1,33 @@
+# Silver Layer Transformation Pipeline
+# Lakeflow Spark Declarative Pipeline for data quality and transformations
+
+resources:
+  pipelines:
+    silver_transformations:
+      name: ${bundle.target}-supply-chain-silver-pipeline
+      
+      # Unity Catalog storage location
+      catalog: ${var.catalog}
+      schema: silver
+      
+      # Pipeline configuration
+      photon: true
+      serverless: true
+      continuous: false
+      channel: CURRENT
+      
+      # Source code libraries
+      libraries:
+        - notebook:
+            path: ../src/transformations/my_transformation.py
+      
+      # Optional: Add development settings
+      development: false
+      
+      # Optional: Notifications
+      # notifications:
+      #   - alerts:
+      #       - on-update-failure
+      #       - on-update-fatal-failure
+      #     email_recipients:
+      #       - ${var.user_email}

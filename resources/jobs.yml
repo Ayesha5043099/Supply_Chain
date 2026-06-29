@@ -1,0 +1,100 @@
+# Supply Chain Daily ETL Pipeline Job Definition
+# This job orchestrates the complete data pipeline from bronze to gold layers
+
+resources:
+  jobs:
+    supply_chain_daily_etl:
+      name: Supply Chain - Daily ETL Pipeline
+      
+      tags:
+        project: supply_chain
+        pipeline_type: etl
+        layers: bronze_silver_gold
+        department: data_engineering
+      
+      email_notifications:
+        no_alert_for_skipped_runs: false
+      
+      max_concurrent_runs: 1
+      timeout_seconds: 0
+      
+      queue:
+        enabled: true
+      
+      tasks:
+        # Task 1: Setup - Initialize database and tables
+        - task_key: setup
+          notebook_task:
+            notebook_path: ../src/0_setup.py
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+        
+        # Task 2: Bronze - Ingest raw data
+        - task_key: bronze_ingestion
+          depends_on:
+            - task_key: setup
+          notebook_task:
+            notebook_path: ../src/1_bronze_ingestion.py
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+        
+        # Task 3: Silver - Run transformation pipeline
+        - task_key: silver_pipeline
+          depends_on:
+            - task_key: bronze_ingestion
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.silver_transformations.id}
+          run_if: ALL_SUCCESS
+        
+        # Task 4: Gold - Demand Forecasting
+        - task_key: demand_forecast
+          depends_on:
+            - task_key: silver_pipeline
+          notebook_task:
+            notebook_path: ../src/3_gold_demand_forecast.py
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+        
+        # Task 5: Gold - Supplier Risk Analysis
+        - task_key: supplier_risk
+          depends_on:
+            - task_key: silver_pipeline
+          notebook_task:
+            notebook_path: ../src/4_gold_supplier_risk.py
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+        
+        # Task 6: Gold - Inventory Management
+        - task_key: inventory
+          depends_on:
+            - task_key: supplier_risk
+            - task_key: demand_forecast
+          notebook_task:
+            notebook_path: ../src/5_gold_inventory.py
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+        
+        # Task 7: Gold - Logistics Optimization
+        - task_key: logistics
+          depends_on:
+            - task_key: supplier_risk
+          notebook_task:
+            notebook_path: ../src/6_gold_logistics.py
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+        
+        # Task 8: Executive Summary
+        - task_key: executive
+          depends_on:
+            - task_key: logistics
+            - task_key: inventory
+          notebook_task:
+            notebook_path: ../src/7_executive_summary.py
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+      
+      # Optional: Add schedule for daily runs
+      # schedule:
+      #   quartz_cron_expression: "0 0 2 * * ?"  # Run daily at 2 AM
+      #   timezone_id: "America/Los_Angeles"
+      #   pause_status: UNPAUSED

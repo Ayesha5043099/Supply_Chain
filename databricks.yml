@@ -1,0 +1,53 @@
+# Databricks Asset Bundle Configuration
+# Supply Chain Analytics Pipeline
+
+bundle:
+  name: supply_chain_analytics
+
+# Include resource definitions
+include:
+  - resources/*.yml
+
+# Variables that can be overridden per target
+variables:
+  catalog:
+    description: Unity Catalog name for the supply chain data
+    default: supply_chain
+  
+  user_email:
+    description: Email for notifications
+    default: saddiqaa063@gmail.com
+
+# Deployment targets (environments)
+targets:
+  # Development environment
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-622a5db6-3886.cloud.databricks.com
+    
+    variables:
+      catalog: supply_chain_dev
+    
+    # Resources are deployed with [dev] prefix
+    run_as:
+      user_name: saddiqaa063@gmail.com
+  
+  # Production environment
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-622a5db6-3886.cloud.databricks.com
+    
+    variables:
+      catalog: supply_chain
+    
+    # Use service principal in production
+    run_as:
+      user_name: saddiqaa063@gmail.com
+    
+    # Enable schedule in production
+    permissions:
+      - level: CAN_VIEW
+        group_name: users

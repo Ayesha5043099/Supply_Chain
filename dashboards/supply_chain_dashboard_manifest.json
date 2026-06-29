@@ -1,0 +1,119 @@
+{
+  "dashboard_name": "supply_chain_dashboard",
+  "description": "Executive dashboard for supply chain analytics with KPIs, supplier risk, inventory status, and demand forecasting metrics",
+  "pages": 1,
+  "widgets": 15,
+  "datasets": 21,
+  "original_path": "/Users/saddiqaa063@gmail.com/Supply_chain/supply_chain_dashboard.lvdash.json",
+  "page_layout": [
+    {
+      "page_name": "Untitled Page",
+      "widgets": [
+        {
+          "name": "High Risk Suppliers",
+          "type": "counter",
+          "description": "KPI 1 - Count of high risk suppliers",
+          "query_file": "../queries/kpis/kpi_1_high_risk_suppliers.sql"
+        },
+        {
+          "name": "Supplier risk rate",
+          "type": "counter",
+          "description": "KPI 2 - Percentage of suppliers flagged as high risk",
+          "query_file": "../queries/kpis/kpi_2_high_risk_supplier_percentage.sql"
+        },
+        {
+          "name": "Items Needing Reorder",
+          "type": "counter",
+          "description": "KPI 3 - Count of items below reorder point",
+          "query_file": "../queries/kpis/kpi_3_items_needing_reorder.sql"
+        },
+        {
+          "name": "SKUs Need Reorder",
+          "type": "counter",
+          "description": "KPI 4 - Percentage of items needing reorder",
+          "query_file": "../queries/kpis/kpi_4_reorder_percentage.sql"
+        },
+        {
+          "name": "Predicted Late Delivery Rate",
+          "type": "counter",
+          "description": "KPI 5 - ML-predicted late delivery percentage",
+          "query_file": "../queries/kpis/kpi_5_predicted_late_delivery_rate.sql"
+        },
+        {
+          "name": "Avg Supplier Reliability Score",
+          "type": "counter",
+          "description": "KPI 6 - Average supplier reliability score",
+          "query_file": "../queries/kpis/kpi_6_avg_supplier_reliability_score.sql"
+        },
+        {
+          "name": "Supplier Reliability Distribution",
+          "type": "bar",
+          "description": "Bar chart showing all suppliers ranked by reliability",
+          "query_file": "../queries/data_quality/supplier_reliability_distribution.sql"
+        },
+        {
+          "name": "Late Delivery Rate vs Cancellation Rate",
+          "type": "scatter",
+          "description": "Scatter plot comparing supplier delivery vs cancellation rates",
+          "query_file": "../queries/data_quality/late_delivery_rate_vs_cancellation_rate.sql"
+        },
+        {
+          "name": "Inventory Status Breakdown",
+          "type": "pie",
+          "description": "Pie chart showing distribution of inventory statuses",
+          "query_file": "../queries/data_quality/inventory_status_breakdown.sql"
+        },
+        {
+          "name": "Reorder Needed by Category",
+          "type": "bar",
+          "description": "Bar chart of inventory status by product category",
+          "query_file": "../queries/data_quality/reorder_needed_by_category.sql"
+        },
+        {
+          "name": "Top 20 Items Needing Reorder",
+          "type": "table",
+          "description": "Table showing items with highest demand requiring restocking",
+          "query_file": "../queries/data_quality/top_20_items_needing_reorder.sql"
+        },
+        {
+          "name": "Forecast Accuracy by Department",
+          "type": "bar",
+          "description": "Bar chart of ML forecast performance by department",
+          "query_file": "../queries/data_quality/forecast_accuracy_by_department.sql"
+        },
+        {
+          "name": "Actual vs Predicted Sales",
+          "type": "bar",
+          "description": "Bar chart showing items with largest forecast errors",
+          "query_file": "../queries/data_quality/actual_vs_predicted_sales.sql"
+        },
+        {
+          "name": "High Risk Supplier Order Volume",
+          "type": "bar",
+          "description": "Bar chart of order volumes by supplier",
+          "query_file": "../queries/data_quality/high_risk_supplier_order_volume.sql"
+        },
+        {
+          "name": "Delivery Risk Distribution",
+          "type": "bar",
+          "description": "Bar chart showing distribution of delivery statuses",
+          "query_file": "../queries/data_quality/delivery_risk_distribution.sql"
+        }
+      ]
+    }
+  ],
+  "data_dependencies": [
+    "supply_chain.gold.vw_executive_kpis",
+    "supply_chain.gold.vw_high_risk_suppliers",
+    "supply_chain.gold.vw_inventory_alerts",
+    "supply_chain.gold.vw_forecast_accuracy",
+    "supply_chain.gold.inventory_status",
+    "supply_chain.silver.supplier_orders"
+  ],
+  "prerequisites": [
+    "Run the DAB pipeline to create gold tables",
+    "Create required views (vw_executive_kpis, vw_high_risk_suppliers, vw_inventory_alerts, vw_forecast_accuracy)",
+    "Import SQL queries from ../queries/ folder as saved queries in Databricks SQL",
+    "Create a new Lakeview dashboard and add widgets using the imported queries"
+  ]
+}
