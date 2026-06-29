@@ -1,4 +1,4 @@
-# SupplyIQ — Supply Chain Intelligence Platform
+#  Supply Chain Project
 
 An end-to-end Data Engineering and Machine Learning project built on Databricks, implementing a Bronze to Silver to Gold lakehouse architecture using two real-world supply chain datasets to solve four simultaneous business problems.
 
@@ -101,33 +101,33 @@ Used for: Supplier Risk Scoring (Phase 2), Inventory Optimization (Phase 3), Log
 Supply_chain_DAB/
 |
 |-- src/
-|   |-- 0_setup.py                    # Catalog, schema, and volume path configuration
-|   |-- 1_bronze_ingestion.py         # Auto Loader streaming ingestion to Delta tables
-|   |-- 3_gold_demand_forecast.py     # LightGBM training and demand forecast output
-|   |-- 4_gold_supplier_risk.py       # XGBoost training and supplier risk scoring
-|   |-- 5_gold_inventory.py           # Reorder point and inventory status calculation
-|   |-- 6_gold_logistics.py           # Random Forest training and delivery predictions
-|   |-- 7_executive_summary.py        # KPI aggregation across all Gold tables
+|   |-- 0_setup.py                   
+|   |-- 1_bronze_ingestion.py         
+|   |-- 3_gold_demand_forecast.py    
+|   |-- 4_gold_supplier_risk.py       
+|   |-- 5_gold_inventory.py           
+|   |-- 6_gold_logistics.py           
+|   |-- 7_executive_summary.py        
 |
 |-- resources/
-|   |-- jobs.yml                      # Databricks Workflow job configuration
-|   |-- pipelines.yml                 # Silver DLT pipeline configuration
+|   |-- jobs.yml                      
+|   |-- pipelines.yml                 
 |
 |-- views/
-|   |-- vw_executive_kpis.sql         # CEO-level KPI view with percentage columns
-|   |-- vw_high_risk_suppliers.sql    # Filtered view of HIGH_RISK suppliers only
-|   |-- vw_inventory_alerts.sql       # Items needing reorder or flagged as overstock
-|   |-- vw_forecast_accuracy.sql      # Model accuracy per item and department
+|   |-- vw_executive_kpis.sql        
+|   |-- vw_high_risk_suppliers.sql    
+|   |-- vw_inventory_alerts.sql       
+|   |-- vw_forecast_accuracy.sql     
 |
 |-- queries/
-|   |-- data_quality/                 # 9 data validation and profiling queries
-|   |-- kpis/                         # 6 queries powering dashboard KPI cards
+|   |-- data_quality/                
+|   |-- kpis/                        
 |
 |-- dashboards/
 |   |-- supply_chain_dashboard_manifest.json
-|   |-- README.md                     # Dashboard recreation instructions
+|   |-- README.md                    
 |
-|-- databricks.yml                    # Databricks Asset Bundle main configuration
+|-- databricks.yml                    
 |-- .gitignore
 |-- README.md
 ```
@@ -302,8 +302,4 @@ databricks bundle run supply_chain_daily_pipeline
 
 6. Open Databricks SQL Editor, run the four view files from the views folder, then open the Dashboard to view results.
 
----
 
-## Author
-
-GitHub: https://github.com/Ayesha5043099
